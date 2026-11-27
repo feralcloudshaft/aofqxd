@@ -1,0 +1,43 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# secrets — never commit
+.env
+**/.env
+*.local.json
+.claude/settings.local.json
+
+# broker packs & terminal binaries & generated QMT data (huge, broker-specific)
+appliance/workspace/
+appliance/brokers/*/pack/
+**/userdata_mini/
+**/userdata/
+*.rar
+*.exe
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# os / ide
+.DS_Store
+.idea/
+*.swp
+
+# tool caches
+.ruff_cache/
+.pytest_cache/
+node_modules/
+coverage/
+
+# .NET launcher build output
+**/bin/
+**/obj/
+launcher/artifacts/
+
+# agent-local memory (never publish)
+.claude/projects/
+
+# Local QMT captures may contain account and position data.
+/screenshots/

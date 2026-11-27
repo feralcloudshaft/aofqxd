@@ -1,0 +1,25 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Tooling config for the QMT MCP package: ruff (lint/format) + pytest.
+# The unit test tier runs on plain Python 3.12 with no third-party runtime deps
+# (no mcp / uvicorn / xtquant / broker pack). See tests/README.md.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    "B008",  # MCP/Starlette-style call-in-default patterns are intentional.
+    "E501",  # line length is owned by `ruff format`, not the linter.
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "integration: requires the official mcp package (uses a fake xtquant); skipped by default in the unit tier",
+    "db: requires a real PostgreSQL via QMT_TEST_DB_URL + asyncpg; skipped by default",
+]
